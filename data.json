@@ -1,386 +1,1192 @@
 {
-  "updatedAt": "2026-12-22 15:59",
-  "progress": "大A 0/20 个交易日（12月23日起跑）· 美股 0/20（12月22日起跑）",
-  "markets": [
+ "updatedAt": "2026-12-22 16:07",
+ "progress": "大A 0/20 个交易日（12月23日起跑）· 美股 0/20（12月22日美东时段起跑）",
+ "markets": [
+  {
+   "title": "A股 · 10账户锦标赛",
+   "currency": "元",
+   "accounts": [
     {
-      "title": "A股 · 10账户锦标赛",
-      "currency": "元",
-      "accounts": [
+     "name": "主账户 · 情报多因子 v2",
+     "isMain": true,
+     "strategy": "现有账户：四层评分 + 盘前情报 + 盘后连板复盘",
+     "equity": 4916.46,
+     "returnPct": -0.0167,
+     "startCapital": 5000,
+     "tradeCount": 5,
+     "position": {
+      "name": "南方航空",
+      "code": "600029",
+      "shares": 900,
+      "livePrice": 5.2,
+      "avgCost": 5.12,
+      "pnl": 72,
+      "pnlPct": 0.0156
+     },
+     "calendarDays": [
+      {
+       "date": "2026-12-08",
+       "equity": 4995,
+       "dayPnl": -5,
+       "dayPnlPct": -0.001,
+       "baselineEquity": 5000,
+       "trades": [
         {
-          "name": "主账户 · 情报多因子 v2",
-          "isMain": true,
-          "strategy": "现有账户：四层评分 + 盘前情报 + 盘后连板复盘",
-          "equity": 4916.46,
-          "returnPct": -0.0167,
-          "tradeCount": 5,
-          "position": {
-            "name": "南方航空",
-            "shares": 900,
-            "livePrice": 5.2
-          }
-        },
-        {
-          "name": "纯技术趋势",
-          "strategy": "v1 打法：只看技术指标，不看新闻财报",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "连板情绪",
-          "strategy": "看涨停梯队与情绪周期，做首板确认/二板晋级/低位补涨",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "财报基本面",
-          "strategy": "净利润/营收同比增长、ROE、现金流选股，低频持有",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "板块轮动热点",
-          "strategy": "跟当日政策/新闻催化与强势板块龙头",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "超跌反弹",
-          "strategy": "RSI 超卖 + 跌破均线后企稳反弹，快进快出",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "趋势长持",
-          "strategy": "技术趋势选股但无 3 天不盈利规则，验证 3 天规则好坏",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "低估值防守",
-          "strategy": "低 PE/PB + 盈利蓝筹，低频持有",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "量价突破",
-          "strategy": "放量突破 20 日新高买入，跌破突破位卖出",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "指数基准",
-          "strategy": "买入持有沪深 300ETF（510300）作对照，不择时",
-          "equity": 5000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
+         "side": "buy",
+         "name": "宁波银行",
+         "code": "002142",
+         "shares": 100,
+         "price": 36.18,
+         "realizedPnl": null
         }
-      ],
-      "calendarDays": [
+       ],
+       "decision": {
+        "action": "buy",
+        "name": "宁波银行",
+        "score": 72,
+        "note": "今日唯一操作：买入"
+       }
+      },
+      {
+       "date": "2026-12-09",
+       "equity": 4872,
+       "dayPnl": -123,
+       "dayPnlPct": -0.0246,
+       "baselineEquity": 4995,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "宁波银行",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-10",
+       "equity": 4871,
+       "dayPnl": -1,
+       "dayPnlPct": -0.0002,
+       "baselineEquity": 4872,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "宁波银行",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-11",
+       "equity": 4927,
+       "dayPnl": 56,
+       "dayPnlPct": 0.0115,
+       "baselineEquity": 4871,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "宁波银行",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-14",
+       "equity": 4900,
+       "dayPnl": -27,
+       "dayPnlPct": -0.0055,
+       "baselineEquity": 4927,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "宁波银行",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-15",
+       "equity": 4877.24,
+       "dayPnl": -22.76,
+       "dayPnlPct": -0.0046,
+       "baselineEquity": 4900,
+       "trades": [
         {
-          "date": "2026-12-22",
-          "equity": 4907.46,
-          "dayPnl": 72,
-          "dayPnlPct": 0.0149,
-          "trades": []
+         "side": "sell",
+         "name": "宁波银行",
+         "code": "002142",
+         "shares": 100,
+         "price": 35.12,
+         "realizedPnl": -112.76
         },
         {
-          "date": "2026-12-21",
-          "equity": 4835.46,
-          "dayPnl": -9,
-          "dayPnlPct": -0.0019,
-          "trades": []
-        },
-        {
-          "date": "2026-12-18",
-          "equity": 4844.46,
-          "dayPnl": -31.78,
-          "dayPnlPct": -0.0065,
-          "trades": [
-            {
-              "side": "sell",
-              "name": "海康威视",
-              "shares": 100,
-              "price": 35.57
-            },
-            {
-              "side": "buy",
-              "name": "南方航空",
-              "shares": 900,
-              "price": 5.12
-            }
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "equity": 4876.24,
-          "dayPnl": -15,
-          "dayPnlPct": -0.0031,
-          "trades": []
-        },
-        {
-          "date": "2026-12-16",
-          "equity": 4891.24,
-          "dayPnl": 14,
-          "dayPnlPct": 0.0029,
-          "trades": []
-        },
-        {
-          "date": "2026-12-15",
-          "equity": 4877.24,
-          "dayPnl": -22.76,
-          "dayPnlPct": -0.0046,
-          "trades": [
-            {
-              "side": "sell",
-              "name": "宁波银行",
-              "shares": 100,
-              "price": 35.12
-            },
-            {
-              "side": "buy",
-              "name": "海康威视",
-              "shares": 100,
-              "price": 35.78
-            }
-          ]
-        },
-        {
-          "date": "2026-12-14",
-          "equity": 4900,
-          "dayPnl": -27,
-          "dayPnlPct": -0.0055,
-          "trades": []
-        },
-        {
-          "date": "2026-12-11",
-          "equity": 4927,
-          "dayPnl": 56,
-          "dayPnlPct": 0.0115,
-          "trades": []
-        },
-        {
-          "date": "2026-12-10",
-          "equity": 4871,
-          "dayPnl": -1,
-          "dayPnlPct": -0.0002,
-          "trades": []
-        },
-        {
-          "date": "2026-12-09",
-          "equity": 4872,
-          "dayPnl": -123,
-          "dayPnlPct": -0.0246,
-          "trades": []
-        },
-        {
-          "date": "2026-12-08",
-          "equity": 4995,
-          "dayPnl": -5,
-          "dayPnlPct": -0.001,
-          "trades": [
-            {
-              "side": "buy",
-              "name": "宁波银行",
-              "shares": 100,
-              "price": 36.18
-            }
-          ]
+         "side": "buy",
+         "name": "海康威视",
+         "code": "002415",
+         "shares": 100,
+         "price": 35.78,
+         "realizedPnl": null
         }
-      ]
+       ],
+       "decision": {
+        "action": "buy",
+        "name": "海康威视",
+        "score": 63,
+        "note": "今日唯一操作：卖出；今日第二笔操作：卖出后当天再买入，换股完成；按 T+1 新股当天不能卖出"
+       }
+      },
+      {
+       "date": "2026-12-16",
+       "equity": 4891.24,
+       "dayPnl": 14,
+       "dayPnlPct": 0.0029,
+       "baselineEquity": 4877.24,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "海康威视",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-17",
+       "equity": 4876.24,
+       "dayPnl": -15,
+       "dayPnlPct": -0.0031,
+       "baselineEquity": 4891.24,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "海康威视",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-18",
+       "equity": 4844.46,
+       "dayPnl": -31.78,
+       "dayPnlPct": -0.0065,
+       "baselineEquity": 4876.24,
+       "trades": [
+        {
+         "side": "sell",
+         "name": "海康威视",
+         "code": "002415",
+         "shares": 100,
+         "price": 35.57,
+         "realizedPnl": -27.78
+        },
+        {
+         "side": "buy",
+         "name": "南方航空",
+         "code": "600029",
+         "shares": 900,
+         "price": 5.12,
+         "realizedPnl": null
+        }
+       ],
+       "decision": {
+        "action": "buy",
+        "name": "南方航空",
+        "score": 63,
+        "note": "今日卖出操作；卖出后当天仍可再买入，后续检查将继续评估候选股；今日第二笔操作：卖出后当天再买入，换股完成；按 T+1 新股当天不能卖出"
+       }
+      },
+      {
+       "date": "2026-12-21",
+       "equity": 4835.46,
+       "dayPnl": -9,
+       "dayPnlPct": -0.0019,
+       "baselineEquity": 4844.46,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "南方航空",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-22",
+       "equity": 4907.46,
+       "dayPnl": 72,
+       "dayPnlPct": 0.0149,
+       "baselineEquity": 4835.46,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "南方航空",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": {
+        "date": "2026-12-22",
+        "pnl": 72,
+        "pnlPct": 0.0149
+       },
+       "buyCount": 3,
+       "closedTrades": 2,
+       "endEquity": 4907.46,
+       "period": "2026-12",
+       "pnl": -92.54,
+       "pnlPct": -0.0185,
+       "realizedPnl": -140.54,
+       "sellCount": 2,
+       "snapshotDays": 11,
+       "tradeCount": 5,
+       "winRate": 0,
+       "wins": 0,
+       "worstDay": {
+        "date": "2026-12-09",
+        "pnl": -123,
+        "pnlPct": -0.0246
+       }
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": {
+        "date": "2026-12-22",
+        "pnl": 72,
+        "pnlPct": 0.0149
+       },
+       "buyCount": 3,
+       "closedTrades": 2,
+       "endEquity": 4907.46,
+       "period": "2026",
+       "pnl": -92.54,
+       "pnlPct": -0.0185,
+       "realizedPnl": -140.54,
+       "sellCount": 2,
+       "snapshotDays": 11,
+       "tradeCount": 5,
+       "winRate": 0,
+       "wins": 0,
+       "worstDay": {
+        "date": "2026-12-09",
+        "pnl": -123,
+        "pnlPct": -0.0246
+       }
+      }
+     ]
     },
     {
-      "title": "美股 · 10账户锦标赛",
-      "currency": "美元",
-      "accounts": [
-        {
-          "name": "主账户",
-          "isMain": true,
-          "strategy": "纯技术评分（MA/MACD/RSI/量比/动量），55 分买入，原退出规则",
-          "equity": 3246.72,
-          "returnPct": 0.0822,
-          "tradeCount": 1,
-          "position": {
-            "name": "Meta Platforms",
-            "shares": 4,
-            "livePrice": 722.49
-          }
-        },
-        {
-          "name": "影子1·技术严选",
-          "strategy": "纯技术评分，65 分才买入，其余同主账户",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "影子2·动量龙头",
-          "strategy": "强势梯队/连续大涨龙头，RSI>75 不追",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "影子3·财报超预期",
-          "strategy": "最近一季 EPS/营收超预期且指引上调才买；数据拿不到当日不新开仓",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "影子4·基本面价值",
-          "strategy": "盈利增长+现金流+合理估值，低频持有",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "影子5·板块轮动",
-          "strategy": "强势板块 ETF 领涨方向选龙头",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "影子6·超跌反弹",
-          "strategy": "RSI 超卖企稳买入，+6% 止盈 / -5% 止损",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "影子7·量价突破",
-          "strategy": "放量突破 52 周/20 日新高买入",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "影子8·防守低波动",
-          "strategy": "低波动+股息蓝筹，大盘弱时优先",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        },
-        {
-          "name": "影子9·指数基准",
-          "strategy": "买入持有 SPY 作对照，不做择时",
-          "equity": 3000,
-          "returnPct": 0,
-          "tradeCount": 0,
-          "position": null
-        }
-      ],
-      "calendarDays": [
-        {
-          "date": "2026-12-21",
-          "equity": 3276.76,
-          "dayPnl": 65.2,
-          "dayPnlPct": 0.0203,
-          "trades": []
-        },
-        {
-          "date": "2026-12-18",
-          "equity": 3211.56,
-          "dayPnl": 87.48,
-          "dayPnlPct": 0.028,
-          "trades": []
-        },
-        {
-          "date": "2026-12-17",
-          "equity": 3124.08,
-          "dayPnl": 105.86,
-          "dayPnlPct": 0.0351,
-          "trades": []
-        },
-        {
-          "date": "2026-12-16",
-          "equity": 3018.22,
-          "dayPnl": -25.38,
-          "dayPnlPct": -0.0083,
-          "trades": []
-        },
-        {
-          "date": "2026-12-15",
-          "equity": 3043.6,
-          "dayPnl": -31.28,
-          "dayPnlPct": -0.0102,
-          "trades": []
-        },
-        {
-          "date": "2026-12-14",
-          "equity": 3074.88,
-          "dayPnl": 52.28,
-          "dayPnlPct": 0.0173,
-          "trades": []
-        },
-        {
-          "date": "2026-12-11",
-          "equity": 3022.6,
-          "dayPnl": 26.68,
-          "dayPnlPct": 0.0089,
-          "trades": []
-        },
-        {
-          "date": "2026-12-10",
-          "equity": 2995.92,
-          "dayPnl": -4.08,
-          "dayPnlPct": -0.0014,
-          "trades": []
-        },
-        {
-          "date": "2026-12-09",
-          "equity": 3000,
-          "dayPnl": 0,
-          "dayPnlPct": 0,
-          "trades": [
-            {
-              "side": "buy",
-              "name": "Meta Platforms",
-              "shares": 4,
-              "price": 660.81
-            }
-          ]
-        },
-        {
-          "date": "2026-12-08",
-          "equity": 3000,
-          "dayPnl": 0,
-          "dayPnlPct": 0,
-          "trades": []
-        },
-        {
-          "date": "2026-12-07",
-          "equity": 3000,
-          "dayPnl": 0,
-          "dayPnlPct": 0,
-          "trades": []
-        }
-      ]
+     "name": "纯技术趋势",
+     "isMain": false,
+     "strategy": "v1 打法：只看技术指标，不看新闻财报",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
+    },
+    {
+     "name": "连板情绪",
+     "isMain": false,
+     "strategy": "看涨停梯队与情绪周期，做首板确认/二板晋级/低位补涨",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
+    },
+    {
+     "name": "财报基本面",
+     "isMain": false,
+     "strategy": "净利润/营收同比增长、ROE、现金流选股，低频持有",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
+    },
+    {
+     "name": "板块轮动热点",
+     "isMain": false,
+     "strategy": "跟当日政策/新闻催化与强势板块龙头",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
+    },
+    {
+     "name": "超跌反弹",
+     "isMain": false,
+     "strategy": "RSI 超卖 + 跌破均线后企稳反弹，快进快出",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
+    },
+    {
+     "name": "趋势长持",
+     "isMain": false,
+     "strategy": "技术趋势选股但无 3 天不盈利规则，验证 3 天规则好坏",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
+    },
+    {
+     "name": "低估值防守",
+     "isMain": false,
+     "strategy": "低 PE/PB + 盈利蓝筹，低频持有",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
+    },
+    {
+     "name": "量价突破",
+     "isMain": false,
+     "strategy": "放量突破 20 日新高买入，跌破突破位卖出",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
+    },
+    {
+     "name": "指数基准",
+     "isMain": false,
+     "strategy": "买入持有沪深 300ETF（510300）作对照，不择时",
+     "equity": 5000,
+     "returnPct": 0,
+     "startCapital": 5000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": null,
+       "dayPnl": null,
+       "dayPnlPct": null,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ],
+     "months": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026-12",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ],
+     "years": [
+      {
+       "baselineEquity": 5000,
+       "bestDay": null,
+       "buyCount": 0,
+       "closedTrades": 0,
+       "endEquity": null,
+       "period": "2026",
+       "pnl": null,
+       "pnlPct": null,
+       "realizedPnl": 0,
+       "sellCount": 0,
+       "snapshotDays": 0,
+       "tradeCount": 0,
+       "winRate": null,
+       "wins": 0,
+       "worstDay": null
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "title": "美股 · 10账户锦标赛",
+   "currency": "美元",
+   "accounts": [
+    {
+     "name": "主账户",
+     "isMain": true,
+     "strategy": "纯技术评分（MA/MACD/RSI/量比/动量），55 分买入，原退出规则",
+     "equity": 3246.72,
+     "returnPct": 0.0822,
+     "startCapital": 3000,
+     "tradeCount": 1,
+     "position": {
+      "name": "Meta Platforms",
+      "code": "META",
+      "shares": 4,
+      "livePrice": 722.49,
+      "avgCost": 660.81,
+      "pnl": 246.72,
+      "pnlPct": 0.0933
+     },
+     "calendarDays": [
+      {
+       "date": "2026-12-07",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "skip",
+        "name": "Meta Platforms",
+        "score": 52,
+        "note": "扫描 14 只成交活跃且买得起的股票，最高分 Meta Platforms（META）仅 52 分，未达到 55 分买入线，今日空仓等待。"
+       }
+      },
+      {
+       "date": "2026-12-08",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "skip",
+        "name": "Meta Platforms",
+        "score": 53,
+        "note": "扫描 14 只成交活跃且买得起的股票，最高分 Meta Platforms（META）仅 53 分，未达到 55 分买入线，今日空仓等待。"
+       }
+      },
+      {
+       "date": "2026-12-09",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [
+        {
+         "side": "buy",
+         "name": "Meta Platforms",
+         "code": "META",
+         "shares": 4,
+         "price": 660.81,
+         "realizedPnl": null
+        }
+       ],
+       "decision": {
+        "action": "buy",
+        "name": "Meta Platforms",
+        "score": 57,
+        "note": "今日唯一操作：买入"
+       }
+      },
+      {
+       "date": "2026-12-10",
+       "equity": 2995.92,
+       "dayPnl": -4.08,
+       "dayPnlPct": -0.0014,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "Meta Platforms",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-11",
+       "equity": 3022.6,
+       "dayPnl": 26.68,
+       "dayPnlPct": 0.0089,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "Meta Platforms",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-14",
+       "equity": 3074.88,
+       "dayPnl": 52.28,
+       "dayPnlPct": 0.0173,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "Meta Platforms",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-15",
+       "equity": 3043.6,
+       "dayPnl": -31.28,
+       "dayPnlPct": -0.0102,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "Meta Platforms",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-16",
+       "equity": 3018.22,
+       "dayPnl": -25.38,
+       "dayPnlPct": -0.0083,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "Meta Platforms",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-17",
+       "equity": 3124.08,
+       "dayPnl": 105.86,
+       "dayPnlPct": 0.0351,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "Meta Platforms",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-18",
+       "equity": 3211.56,
+       "dayPnl": 87.48,
+       "dayPnlPct": 0.028,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "Meta Platforms",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      },
+      {
+       "date": "2026-12-21",
+       "equity": 3276.76,
+       "dayPnl": 65.2,
+       "dayPnlPct": 0.0203,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": {
+        "action": "hold",
+        "name": "Meta Platforms",
+        "score": null,
+        "note": "今日唯一决策：继续持有，不做买卖"
+       }
+      }
+     ]
+    },
+    {
+     "name": "影子1·技术严选",
+     "isMain": false,
+     "strategy": "纯技术评分，65 分才买入，其余同主账户",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    },
+    {
+     "name": "影子2·动量龙头",
+     "isMain": false,
+     "strategy": "强势梯队/连续大涨龙头，RSI>75 不追",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    },
+    {
+     "name": "影子3·财报超预期",
+     "isMain": false,
+     "strategy": "最近一季 EPS/营收超预期且指引上调才买；数据拿不到当日不新开仓",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    },
+    {
+     "name": "影子4·基本面价值",
+     "isMain": false,
+     "strategy": "盈利增长+现金流+合理估值，低频持有",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    },
+    {
+     "name": "影子5·板块轮动",
+     "isMain": false,
+     "strategy": "强势板块 ETF 领涨方向选龙头",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    },
+    {
+     "name": "影子6·超跌反弹",
+     "isMain": false,
+     "strategy": "RSI 超卖企稳买入，+6% 止盈 / -5% 止损",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    },
+    {
+     "name": "影子7·量价突破",
+     "isMain": false,
+     "strategy": "放量突破 52 周/20 日新高买入",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    },
+    {
+     "name": "影子8·防守低波动",
+     "isMain": false,
+     "strategy": "低波动+股息蓝筹，大盘弱时优先",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    },
+    {
+     "name": "影子9·指数基准",
+     "isMain": false,
+     "strategy": "买入持有 SPY 作对照，不做择时",
+     "equity": 3000,
+     "returnPct": 0,
+     "startCapital": 3000,
+     "tradeCount": 0,
+     "position": null,
+     "calendarDays": [
+      {
+       "date": "2026-12-22",
+       "equity": 3000,
+       "dayPnl": 0,
+       "dayPnlPct": 0,
+       "baselineEquity": null,
+       "trades": [],
+       "decision": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

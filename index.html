@@ -3,23 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>模拟炒股看板 · 大A + 美股 10账户锦标赛</title>
+<title>模拟炒股看板 · 账户日历（年/月/日）</title>
 <style>
-:root{color-scheme:light dark;--bg:#0f1115;--card:#1a1e27;--text:#e8eaf0;--muted:#9aa3b2;--up:#e5484d;--down:#30a46c;--line:#2a2f3a;--accent:#f5c518}
-@media(prefers-color-scheme:light){:root{--bg:#f6f7f9;--card:#fff;--text:#16181d;--muted:#5c6470;--line:#e3e6ec}}
+:root{color-scheme:light dark;--bg:#0f1115;--card:#1a1e27;--card2:#222836;--text:#e8eaf0;--muted:#9aa3b2;--up:#e5484d;--down:#30a46c;--line:#2a2f3a;--accent:#f5c518;--posbg:rgba(229,72,77,.14);--negbg:rgba(48,164,108,.14)}
+@media(prefers-color-scheme:light){:root{--bg:#f6f7f9;--card:#fff;--card2:#eef1f6;--text:#16181d;--muted:#5c6470;--line:#e3e6ec;--posbg:rgba(229,72,77,.10);--negbg:rgba(48,164,108,.10)}}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
-.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:22px;margin:8px 0 4px}h2{font-size:17px;margin:28px 0 10px}
-.sub{color:var(--muted);font-size:13px}
+.wrap{max-width:980px;margin:0 auto;padding:20px 14px 48px}
+h1{font-size:22px;margin:8px 0 4px}h2{font-size:17px;margin:24px 0 10px}h3{font-size:15px;margin:16px 0 8px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.tab.on{background:var(--accent);color:#16181d;border-color:var(--accent);font-weight:700}
+.tab.sm{padding:6px 14px;font-size:14px}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;color:var(--text);cursor:pointer;font-size:14px}
+.acct.on{border-color:var(--accent);background:var(--card2)}
+.acct .nm{font-weight:600}.acct .pos{color:var(--muted);font-size:12px;margin-top:2px}
+.acct .rt{text-align:right;white-space:nowrap}.acct .eq{font-weight:700}
+.badge{color:var(--accent);font-size:12px;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:500;font-size:12px}
+tr.clickable{cursor:pointer}
 .up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
-.main{font-weight:700}.badge{color:var(--accent);font-size:12px}
 .scroll{overflow-x:auto}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.cal-head .mt{font-size:16px;font-weight:700}
+.navbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:6px 14px;font-size:15px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;color:var(--muted);font-size:12px;padding:4px 0}
+.cell{border:1px solid var(--line);border-radius:10px;min-height:64px;padding:6px 4px;background:var(--card);color:var(--text);text-align:center;font-size:12px;width:100%}
+.cell.empty{border:none;background:transparent}
+.cell.nodata{color:var(--muted);opacity:.55}
+.cell.pos{background:var(--posbg)}.cell.neg{background:var(--negbg)}
+.cell.sel{outline:2px solid var(--accent)}
+.cell .d{font-size:14px;font-weight:700}
+.cell .p{margin-top:2px;line-height:1.35;word-break:break-all}
+.mark{font-size:11px;font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border-bottom:none}
 .foot{color:var(--muted);font-size:12px;margin-top:32px;line-height:1.7}
+@media(max-width:560px){.cell{min-height:58px;font-size:11px}.cell .d{font-size:13px}table{font-size:13px}}
 </style>
 </head>
 <body>
@@ -27,29 +52,148 @@ th{color:var(--muted);font-weight:500;font-size:12px}
 <h1>模拟炒股看板</h1>
 <div class="sub" id="updated">加载中…</div>
 <div id="app"></div>
-<div class="foot">模拟盘数据，不构成投资建议。红涨绿跌。数据由 Muse 每天操作后自动更新并重新部署。</div>
+<div class="foot">模拟盘数据，不构成投资建议。红涨绿跌（红=盈利，绿=亏损）。点账户看它的日历，可按年 / 月 / 日查看交易与盈亏。数据由 Muse 每天操作后自动更新并重新部署。</div>
 </div>
 <script>
-const fmt=(n,d=2)=>n==null?'—':Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pct=n=>n==null?'—':(n>=0?'+':'')+(n*100).toFixed(2)+'%';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=2)=>n==null||isNaN(n)?'—':Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=n=>n==null||isNaN(n)?'—':(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+const pct=n=>n==null||isNaN(n)?'—':(n>0?'+':n<0?'−':'')+Math.abs(n*100).toFixed(2)+'%';
 const cls=n=>n>0?'up':n<0?'down':'';
-function board(m){
-  const rows=[...m.accounts].sort((a,b)=>b.returnPct-a.returnPct).map((a,i)=>`<tr>
-    <td class="${a.isMain?'main':''}">${i+1}. ${a.name}${a.isMain?' <span class="badge">主账户</span>':''}<div class="muted" style="font-size:12px">${a.strategy||''}</div></td>
-    <td>${fmt(a.equity)}</td><td class="${cls(a.returnPct)}">${pct(a.returnPct)}</td>
-    <td>${a.position?`${a.position.name} ${a.position.shares}股 @${fmt(a.position.livePrice)}`:'空仓'}</td>
-    <td>${a.tradeCount??0}</td></tr>`).join('');
-  const days=(m.calendarDays||[]).slice(-15).reverse().map(d=>`<tr>
-    <td>${d.date}</td><td>${fmt(d.equity)}</td>
-    <td class="${cls(d.dayPnl)}">${d.dayPnl>=0?'+':''}${fmt(d.dayPnl)} (${pct(d.dayPnlPct)})</td>
-    <td>${(d.trades||[]).map(t=>`${t.side==='buy'?'买入':'卖出'} ${t.name} ${t.shares}股 @${fmt(t.price)}`).join('<br>')||'—'}</td></tr>`).join('');
-  return `<h2>${m.title}</h2><div class="card scroll"><table>
-    <tr><th>账户 / 策略</th><th>总资产 (${m.currency})</th><th>累计收益</th><th>持仓</th><th>交易笔数</th></tr>${rows}</table></div>
-    <div class="card scroll"><table><tr><th>日期</th><th>主账户总资产</th><th>当日盈亏</th><th>交易</th></tr>${days}</table></div>`;
+const ACTION={buy:'买入',sell:'卖出',hold:'持有',skip:'空仓等待'};
+let DATA=null, mi=0, ai=0, period='day', cursor=null, selDate=null, yearFilter=null;
+
+function market(){return DATA.markets[mi];}
+function accounts(){return [...market().accounts].sort((a,b)=>(b.returnPct??-9)-(a.returnPct??-9));}
+function account(){return accounts()[ai];}
+function days(a){return (a.calendarDays||[]).filter(d=>d&&d.date).slice().sort((x,y)=>x.date<y.date?-1:1);}
+function dataDays(a){return days(a).filter(d=>d.equity!=null);}
+
+function summaries(a,kind){
+  const provided=kind==='month'?a.months:a.years;
+  if(provided&&provided.length){
+    return provided.map(s=>({period:s.period,baseline:s.baselineEquity,end:s.endEquity,pnl:s.pnl,pnlPct:s.pnlPct,tradeCount:s.tradeCount,winRate:s.winRate}));
+  }
+  const len=kind==='month'?7:4, groups={};
+  dataDays(a).forEach(d=>{const k=d.date.slice(0,len);(groups[k]=groups[k]||[]).push(d);});
+  let prevEnd=a.startCapital??null;
+  return Object.keys(groups).sort().map(k=>{
+    const ds=groups[k], first=ds[0], last=ds[ds.length-1];
+    const baseline=first.baselineEquity??prevEnd;
+    const end=last.equity;
+    const pnl=(baseline!=null&&end!=null)?end-baseline:null;
+    const trades=ds.flatMap(d=>d.trades||[]);
+    const closed=trades.filter(t=>t.side==='sell'&&t.realizedPnl!=null);
+    const wins=closed.filter(t=>t.realizedPnl>0).length;
+    prevEnd=end;
+    return {period:k,baseline,end,pnl,pnlPct:(pnl!=null&&baseline)?pnl/baseline:null,
+      tradeCount:trades.length,winRate:closed.length?wins/closed.length:null};
+  });
+}
+
+function summaryTable(a,kind){
+  let rows=summaries(a,kind);
+  if(kind==='month'&&yearFilter)rows=rows.filter(r=>r.period.startsWith(yearFilter));
+  if(!rows.length)return '<div class="card muted">暂无数据（账户尚未开跑或无记录）。</div>';
+  const cur=market().currency;
+  const body=rows.slice().reverse().map(r=>`<tr class="clickable" onclick="drill('${kind}','${r.period}')">
+    <td><b>${kind==='month'?r.period.replace('-','年')+'月':r.period+'年'}</b></td>
+    <td>${fmt(r.baseline)}</td><td>${fmt(r.end)}</td>
+    <td class="${cls(r.pnl)}">${signed(r.pnl)}</td>
+    <td class="${cls(r.pnlPct)}">${pct(r.pnlPct)}</td>
+    <td>${r.tradeCount??'—'}</td>
+    <td>${r.winRate==null?'—':(r.winRate*100).toFixed(0)+'%'}</td></tr>`).join('');
+  return `<div class="card scroll"><table>
+    <tr><th>${kind==='month'?'月份':'年份'}（点行下钻）</th><th>期初资产(${cur})</th><th>期末资产</th><th>盈亏</th><th>盈亏率</th><th>交易笔数</th><th>胜率</th></tr>
+    ${body}</table></div>`;
+}
+
+function calendar(a){
+  const ds=dataDays(a);
+  if(!cursor)cursor=ds.length?ds[ds.length-1].date.slice(0,7):new Date().toISOString().slice(0,7);
+  const [y,m]=cursor.split('-').map(Number);
+  const byDate={};days(a).forEach(d=>byDate[d.date]=d);
+  const firstDow=(new Date(y,m-1,1).getDay()+6)%7; // 周一为首列
+  const dim=new Date(y,m,0).getDate();
+  let cells=['一','二','三','四','五','六','日'].map(d=>`<div class="dow">周${d}</div>`).join('');
+  for(let i=0;i<firstDow;i++)cells+='<div class="cell empty"></div>';
+  for(let d=1;d<=dim;d++){
+    const date=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const rec=byDate[date];
+    if(!rec||rec.equity==null){cells+=`<div class="cell nodata"><div class="d">${d}</div></div>`;continue;}
+    const marks=(rec.trades||[]).map(t=>`<span class="mark ${t.side==='buy'?'up':'down'}">${t.side==='buy'?'买':'卖'}</span>`).join(' ');
+    cells+=`<button class="cell ${rec.dayPnl>0?'pos':rec.dayPnl<0?'neg':''} ${selDate===date?'sel':''}" onclick="pickDay('${date}')">
+      <div class="d">${d}</div>
+      <div class="p ${cls(rec.dayPnl)}">${signed(rec.dayPnl)}<br>${pct(rec.dayPnlPct)}</div>
+      ${marks?`<div>${marks}</div>`:''}</button>`;
+  }
+  return `<div class="card">
+    <div class="cal-head"><button class="navbtn" onclick="moveMonth(-1)">‹ 上月</button>
+    <div class="mt">${y}年${m}月</div>
+    <button class="navbtn" onclick="moveMonth(1)">下月 ›</button></div>
+    <div class="cal">${cells}</div>
+    <div class="sub" style="margin-top:10px">格内为当日盈亏额与盈亏率，红盈绿亏；「买/卖」为当天交易标记。点某天看详情。</div></div>
+    ${dayDetail(a)}`;
+}
+
+function dayDetail(a){
+  const rec=days(a).find(d=>d.date===selDate);
+  if(!rec)return '<div class="card muted">点日历里有数据的一天，这里显示当天详情。</div>';
+  const cur=market().currency;
+  const trades=(rec.trades||[]).length?(rec.trades||[]).map(t=>
+    `<div class="kv"><span><b class="${t.side==='buy'?'up':'down'}">${ACTION[t.side]||esc(t.side)}</b> ${esc(t.name)}${t.code?'（'+esc(t.code)+'）':''}</span>
+     <span>${t.shares}股 @ ${fmt(t.price)}${t.realizedPnl!=null?` · 实现盈亏 <b class="${cls(t.realizedPnl)}">${signed(t.realizedPnl)}</b>`:''}</span></div>`).join('')
+    :'<div class="kv"><span class="muted">当天无交易</span></div>';
+  const dec=rec.decision?`<div class="kv"><span>决策</span><span style="text-align:right">${esc(ACTION[rec.decision.action]||rec.decision.action||'')}${rec.decision.name?' · '+esc(rec.decision.name):''}${rec.decision.score!=null?' · '+rec.decision.score+'分':''}</span></div>
+    ${rec.decision.note?`<div class="sub" style="padding:4px 0">${esc(rec.decision.note)}</div>`:''}`:'';
+  return `<div class="card"><h3 style="margin-top:0">${rec.date} 详情</h3>
+    <div class="kv"><span>总资产</span><b>${fmt(rec.equity)} ${cur}</b></div>
+    <div class="kv"><span>当日盈亏</span><b class="${cls(rec.dayPnl)}">${signed(rec.dayPnl)} ${cur}（${pct(rec.dayPnlPct)}）</b></div>
+    ${trades}${dec}</div>`;
+}
+
+function render(){
+  const m=market(), list=accounts(), a=account();
+  if(!selDate){const ds=dataDays(a);selDate=ds.length?ds[ds.length-1].date:null;}
+  if(!cursor){const ds=dataDays(a);cursor=ds.length?ds[ds.length-1].date.slice(0,7):null;}
+  const marketTabs=DATA.markets.map((x,i)=>`<button class="tab ${i===mi?'on':''}" onclick="setMarket(${i})">${esc(x.title)}</button>`).join('');
+  const acctList=list.map((x,i)=>`<button class="acct ${i===ai?'on':''}" onclick="setAccount(${i})">
+    <span><span class="nm">${i+1}. ${esc(x.name)}</span>${x.isMain?' <span class="badge">主账户</span>':''}
+    <div class="pos">${x.position?esc(x.position.name)+' '+x.position.shares+'股 @'+fmt(x.position.livePrice):'空仓'} · 交易 ${x.tradeCount??0} 笔</div></span>
+    <span class="rt"><span class="eq">${fmt(x.equity)} ${m.currency}</span><br><span class="${cls(x.returnPct)}">${pct(x.returnPct)}</span></span></button>`).join('');
+  const periodTabs=[['day','按日（日历）'],['month','按月'],['year','按年']].map(([k,label])=>
+    `<button class="tab sm ${period===k?'on':''}" onclick="setPeriod('${k}')">${label}</button>`).join('');
+  const pos=a.position?`${esc(a.position.name)}${a.position.code?'（'+esc(a.position.code)+'）':''} ${a.position.shares}股 · 现价 ${fmt(a.position.livePrice)}${a.position.avgCost!=null?' · 成本 '+fmt(a.position.avgCost):''}${a.position.pnl!=null?` · 浮动盈亏 <b class="${cls(a.position.pnl)}">${signed(a.position.pnl)}（${pct(a.position.pnlPct)}）</b>`:''}`:'空仓';
+  const body=period==='day'?calendar(a):summaryTable(a,period);
+  document.getElementById('app').innerHTML=`
+    <div class="tabs">${marketTabs}</div>
+    <h2>${esc(m.title)} · 账户排行榜（点账户看日历）</h2>${acctList}
+    <h2>${esc(a.name)}${a.isMain?' <span class="badge">主账户</span>':''}</h2>
+    <div class="card">
+      <div class="kv"><span>总资产</span><b>${fmt(a.equity)} ${m.currency}（累计 <span class="${cls(a.returnPct)}">${pct(a.returnPct)}</span>）</b></div>
+      <div class="kv"><span>当前持仓</span><span style="text-align:right">${pos}</span></div>
+      <div class="kv"><span>策略</span><span style="text-align:right" class="muted">${esc(a.strategy||'—')}</span></div>
+    </div>
+    <div class="tabs">${periodTabs}${period==='month'&&yearFilter?`<button class="tab sm" onclick="yearFilter=null;render()">${yearFilter}年 × 全部月份</button>`:''}</div>
+    ${body}`;
+}
+function resetSel(){cursor=null;selDate=null;yearFilter=null;}
+function mainIdx(){const i=accounts().findIndex(a=>a.isMain);return i<0?0:i;}
+function setMarket(i){mi=i;ai=mainIdx();resetSel();render();}
+function setAccount(i){ai=i;resetSel();render();}
+function setPeriod(p){period=p;render();}
+function pickDay(date){selDate=date;render();}
+function moveMonth(n){const [y,m]=cursor.split('-').map(Number);const d=new Date(y,m-1+n,1);
+  cursor=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;render();}
+function drill(kind,p){
+  if(kind==='year'){yearFilter=p;period='month';}
+  else{cursor=p;period='day';const ds=dataDays(account()).filter(d=>d.date.startsWith(p));selDate=ds.length?ds[ds.length-1].date:null;}
+  render();
 }
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  DATA=d;ai=mainIdx();
   document.getElementById('updated').textContent='数据更新时间：'+d.updatedAt+'（北京时间）· 锦标赛进度 '+d.progress;
-  document.getElementById('app').innerHTML=d.markets.map(board).join('');
+  render();
 }).catch(()=>{document.getElementById('updated').textContent='数据加载失败，请稍后刷新';});
 </script>
 </body>
