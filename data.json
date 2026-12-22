@@ -1,0 +1,49 @@
+{
+  "updatedAt": "2026-12-22 14:42",
+  "progress": "大A 0/20 个交易日（12月23日起跑）· 美股 0/20（今晚起跑）",
+  "markets": [
+    {
+      "title": "A股 · 10账户锦标赛",
+      "currency": "元",
+      "accounts": [
+        {"name":"主账户 · 情报多因子 v2","isMain":true,"strategy":"技术40+新闻25+财报20+板块大盘15，买入线60","equity":4907.46,"returnPct":-0.0185,"tradeCount":5,"position":{"name":"南方航空","shares":900,"livePrice":5.19}},
+        {"name":"纯技术趋势","strategy":"v1打法，技术分≥55买入","equity":5000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"连板情绪","strategy":"首板确认/二板晋级/低位补涨，4板以上不接力","equity":5000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"财报基本面","strategy":"业绩增长+ROE+现金流，低频持有","equity":5000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"板块轮动热点","strategy":"政策新闻催化+强势板块龙头","equity":5000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"超跌反弹","strategy":"RSI超卖企稳，+5%止盈/-5%止损","equity":5000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"趋势长持","strategy":"技术趋势选股，无3天规则","equity":5000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"低估值防守","strategy":"低PE/PB+高股息蓝筹","equity":5000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"量价突破","strategy":"放量突破20日新高买入","equity":5000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"沪深300ETF指数基准","strategy":"买入持有510300作对照","equity":5000,"returnPct":0,"tradeCount":0,"position":null}
+      ],
+      "calendarDays": [
+        {"date":"2026-12-22","equity":4907.46,"dayPnl":63,"dayPnlPct":0.013,"trades":[]},
+        {"date":"2026-12-18","equity":4853.46,"dayPnl":0,"dayPnlPct":0,"trades":[{"side":"sell","name":"海康威视","shares":100,"price":35.57},{"side":"buy","name":"南方航空","shares":900,"price":5.12}]},
+        {"date":"2026-12-15","equity":4876.24,"dayPnl":0,"dayPnlPct":0,"trades":[{"side":"sell","name":"宁波银行","shares":100,"price":35.12},{"side":"buy","name":"海康威视","shares":100,"price":35.78}]},
+        {"date":"2026-12-08","equity":4995,"dayPnl":-5,"dayPnlPct":-0.001,"trades":[{"side":"buy","name":"宁波银行","shares":100,"price":36.18}]}
+      ]
+    },
+    {
+      "title": "美股 · 10账户锦标赛",
+      "currency": "美元",
+      "accounts": [
+        {"name":"主账户","isMain":true,"strategy":"纯技术评分，55分买入","equity":3246.72,"returnPct":0.0822,"tradeCount":1,"position":{"name":"Meta Platforms","shares":4,"livePrice":722.49}},
+        {"name":"影子1·技术严选","strategy":"技术分≥65才买","equity":3000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"影子2·动量龙头","strategy":"强势梯队龙头，RSI>75不追","equity":3000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"影子3·财报超预期","strategy":"EPS/营收超预期且指引上调","equity":3000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"影子4·基本面价值","strategy":"盈利增长+现金流+合理估值","equity":3000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"影子5·板块轮动","strategy":"强势板块ETF方向选龙头","equity":3000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"影子6·超跌反弹","strategy":"RSI超卖企稳，+6%止盈/-5%止损","equity":3000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"影子7·量价突破","strategy":"放量突破新高买入","equity":3000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"影子8·防守低波动","strategy":"低波动+股息蓝筹","equity":3000,"returnPct":0,"tradeCount":0,"position":null},
+        {"name":"影子9·指数基准","strategy":"买入持有SPY作对照","equity":3000,"returnPct":0,"tradeCount":0,"position":null}
+      ],
+      "calendarDays": [
+        {"date":"2026-12-21","equity":3276.76,"dayPnl":65.2,"dayPnlPct":0.0203,"trades":[]},
+        {"date":"2026-12-18","equity":3211.56,"dayPnl":87.48,"dayPnlPct":0.028,"trades":[]},
+        {"date":"2026-12-09","equity":3000,"dayPnl":0,"dayPnlPct":0,"trades":[{"side":"buy","name":"Meta Platforms","shares":4,"price":660.81}]}
+      ]
+    }
+  ]
+}

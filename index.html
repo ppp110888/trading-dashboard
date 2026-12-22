@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟炒股看板 · 大A + 美股 10账户锦标赛</title>
+<style>
+:root{color-scheme:light dark;--bg:#0f1115;--card:#1a1e27;--text:#e8eaf0;--muted:#9aa3b2;--up:#e5484d;--down:#30a46c;--line:#2a2f3a;--accent:#f5c518}
+@media(prefers-color-scheme:light){:root{--bg:#f6f7f9;--card:#fff;--text:#16181d;--muted:#5c6470;--line:#e3e6ec}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:8px 0 4px}h2{font-size:17px;margin:28px 0 10px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12px}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.main{font-weight:700}.badge{color:var(--accent);font-size:12px}
+.scroll{overflow-x:auto}
+.foot{color:var(--muted);font-size:12px;margin-top:32px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>模拟炒股看板</h1>
+<div class="sub" id="updated">加载中…</div>
+<div id="app"></div>
+<div class="foot">模拟盘数据，不构成投资建议。红涨绿跌。数据由 Muse 每天操作后自动更新并重新部署。</div>
+</div>
+<script>
+const fmt=(n,d=2)=>n==null?'—':Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=n=>n==null?'—':(n>=0?'+':'')+(n*100).toFixed(2)+'%';
+const cls=n=>n>0?'up':n<0?'down':'';
+function board(m){
+  const rows=[...m.accounts].sort((a,b)=>b.returnPct-a.returnPct).map((a,i)=>`<tr>
+    <td class="${a.isMain?'main':''}">${i+1}. ${a.name}${a.isMain?' <span class="badge">主账户</span>':''}<div class="muted" style="font-size:12px">${a.strategy||''}</div></td>
+    <td>${fmt(a.equity)}</td><td class="${cls(a.returnPct)}">${pct(a.returnPct)}</td>
+    <td>${a.position?`${a.position.name} ${a.position.shares}股 @${fmt(a.position.livePrice)}`:'空仓'}</td>
+    <td>${a.tradeCount??0}</td></tr>`).join('');
+  const days=(m.calendarDays||[]).slice(-15).reverse().map(d=>`<tr>
+    <td>${d.date}</td><td>${fmt(d.equity)}</td>
+    <td class="${cls(d.dayPnl)}">${d.dayPnl>=0?'+':''}${fmt(d.dayPnl)} (${pct(d.dayPnlPct)})</td>
+    <td>${(d.trades||[]).map(t=>`${t.side==='buy'?'买入':'卖出'} ${t.name} ${t.shares}股 @${fmt(t.price)}`).join('<br>')||'—'}</td></tr>`).join('');
+  return `<h2>${m.title}</h2><div class="card scroll"><table>
+    <tr><th>账户 / 策略</th><th>总资产 (${m.currency})</th><th>累计收益</th><th>持仓</th><th>交易笔数</th></tr>${rows}</table></div>
+    <div class="card scroll"><table><tr><th>日期</th><th>主账户总资产</th><th>当日盈亏</th><th>交易</th></tr>${days}</table></div>`;
+}
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  document.getElementById('updated').textContent='数据更新时间：'+d.updatedAt+'（北京时间）· 锦标赛进度 '+d.progress;
+  document.getElementById('app').innerHTML=d.markets.map(board).join('');
+}).catch(()=>{document.getElementById('updated').textContent='数据加载失败，请稍后刷新';});
+</script>
+</body>
+</html>
